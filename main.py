@@ -15,10 +15,21 @@ TEXT = (
 )
 
 
+def write_entry(path="/output/entry.txt"):
+    # The gate counts characters, so the text above is kept verbatim:
+    # no trailing spaces, one LF per line, 974 characters in total.
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(TEXT)
+    return path
+
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    # Judged entries are read from /output/entry.txt only; nothing
+    # is printed, and no input file is consulted.
+    write_entry()
 
 
 if __name__ == "__main__":
